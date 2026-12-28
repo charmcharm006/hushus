@@ -1,0 +1,44 @@
+1a.Stack operation
+#include <stdio.h>
+#include <stdlib.h>
+#define n 25
+
+int st[n], top=-1;
+
+int main(){
+    int ch, x;
+    while(1){
+        printf("1.INSERT \n2.DELETE \n3.Display \n4.Exit \n");
+        printf("Enter your choice : ");
+        scanf("%d", &ch);
+        switch(ch){
+            case 1: if(top==n-1)printf("Stack overflow\n");
+            else {
+            printf("Enter the element to insert : ");
+            scanf("%d", &x);
+            st[++top]=x;
+            }
+            break;
+            case 2: if(top==-1) printf("Stack underflow\n");
+            else printf("The deleted element : %d\n", st[top--]);
+            break;
+            case 3: if(top==-1) printf("Stack is empty\n");
+            else {printf("The elements of stack : \n");
+            for(int i=top; i>=0; i--){ printf("%d ", st[i]);}
+            printf("\n");
+            }
+            break;
+            case 4: printf("Exiting..."); return 0; 
+            default: printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
+
+
+
+1b. Infix to postfix
+
+
+
+
