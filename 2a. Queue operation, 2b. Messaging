@@ -1,0 +1,32 @@
+2a. Queue operation 
+#include <stdio.h>
+#include <stdlib.h>
+#define n 25
+
+int q[n], f=0, r=0;
+
+int main(){
+    int ch, x;
+    while(1){
+        printf("\n1.Insert \n2.Delete \n3.Display \n4.Exit \n");
+        printf("Enter your choice : ");
+        scanf("%d", &ch);
+        switch(ch){
+            case 1:if(f==n-1) printf("Queue is full");
+            else{printf("Enter the element to insert : ");
+            scanf("%d", &x);
+            q[f++]=x;} 
+            break;
+            case 2: if(f==r)printf("Queue is empty");
+            else{ printf("The element deleted : %d", q[++r]);}
+            break;
+            case 3: if(f==r) printf("Queue is empty");
+            else{ printf("The element of queue are : ");
+            for(int i=r; i<f; i++) printf("%d ", q[i]);}
+            break;
+            case 4: printf("Exitting..."); return 0;
+            default: printf("Invalid choice");
+        }
+    }
+    return 0;
+}
