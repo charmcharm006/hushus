@@ -30,3 +30,52 @@ int main(){
     }
     return 0;
 }
+
+
+2b. Message
+
+#include <stdio.h>
+#define SIZE 10
+#define LEN 100
+
+char q[SIZE][LEN];       
+int front = 0, rear = -1, count = 0;
+void send(){
+    if (count == SIZE) {
+        printf("Queue is full\n");
+        return;}
+    rear = (rear + 1) % SIZE;
+    printf("Enter message: ");
+    scanf(" %99[^\n]%*[^\n]", q[rear]);     
+    count++;}
+void receive() {
+    if (count == 0) {
+        printf("Queue is empty\n");
+        return;
+    }
+    printf("Received: %s\n", q[front]);
+    front = (front + 1) % SIZE;
+    count--;
+}
+void display() {
+    if (count == 0)
+        printf("Queue is empty\n");
+    for (int i = 0; i < count; i++)
+        printf("%s\n", q[(front + i) % SIZE]);
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.Send  2.Receive  3.Display  4.Exit\nChoice: ");
+        if (scanf("%d", &ch) != 1)
+            return 0;      
+        switch (ch) {
+            case 1: send(); break;
+            case 2: receive(); break;
+            case 3: display(); break;
+            case 4: return 0;
+            default: printf("Invalid choice\n");
+        }
+    }
+}
