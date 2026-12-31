@@ -1,0 +1,126 @@
+3a 
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+struct Node *head = NULL;
+void insert(int value, int pos) {
+    struct Node *t = head;
+    if (pos < 1) {
+        printf("Invalid position\n");
+        return;
+    }
+    for (int i = 1; i < pos - 1 && t != NULL; i++)
+        t = t->next;
+    if (pos != 1 && t == NULL) {
+        printf("Invalid position\n");
+        return;
+    }
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = value;
+    if (pos == 1) {
+        n->next = head;
+        head = n;
+    } else {
+        n->next = t->next;
+        t->next = n;
+    }
+}
+void delete() {
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    struct Node *t = head;
+    head = head->next;
+    free(t);
+}
+void display() {
+    struct Node *t = head;
+    while (t != NULL) {
+        printf("%d -> ", t->data);
+        t = t->next;
+    }
+    printf("NULL\n");
+}
+int main() {
+    int ch, val, pos;
+    while (1) {
+        printf("\n1.Insert  2.Delete  3.Display  4.Exit\n");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1:
+                printf("Enter value and position: ");
+                scanf("%d%d", &val, &pos);
+                insert(val, pos);
+                break;
+            case 2: delete(); break;
+            case 3: display(); break;
+            case 4: return 0;
+            default: printf("Invalid choice\n");
+        }
+    }
+
+
+
+    3b
+
+    #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Node {
+    int digit;
+    struct Node *next;
+};
+struct Node *header() {
+    struct Node *h = malloc(sizeof(struct Node));
+    h->next = h;
+    return h;
+}
+void insert(struct Node *h, int d) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->digit = d;
+    n->next = h->next;
+    h->next = n;
+}
+struct Node *create(char s[]) {
+    struct Node *h = header();
+    for (int i = 0; s[i] != '\0'; i++)
+        insert(h, s[i] - '0');
+    return h;
+}
+void add(struct Node *h1, struct Node *h2) {
+    struct Node *a = h1->next, *b = h2->next;
+    struct Node *res = header();
+    int carry = 0, sum;
+    while (a != h1 || b != h2 || carry) {
+        sum = carry;
+        if (a != h1) {
+            sum += a->digit;
+            a = a->next;
+        }
+        if (b != h2) {
+            sum += b->digit;
+            b = b->next;
+        }
+        insert(res, sum % 10);
+        carry = sum / 10;
+    }
+    printf("Sum: ");
+    for (a = res->next; a != res; a = a->next)
+        printf("%d", a->digit);
+    printf("\n");
+}
+
+int main() {
+    char s1[100], s2[100];
+    printf("Enter two numbers: ");
+    scanf("%99s %99s", s1, s2);
+    add(create(s1), create(s2));
+    return 0;
+}
+}
