@@ -1,0 +1,96 @@
+4a
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *prev, *next;
+} *head = NULL;
+void insertFront(int x) {
+    struct Node *p = malloc(sizeof *p);
+    if (!p) return;
+    p->data = x;
+    p->prev = NULL;
+    p->next = head;
+    if (head) head->prev = p;
+    head = p;
+}
+void deleteValue(int x) {
+    struct Node *p = head;
+    while (p && p->data != x) p = p->next;
+    if (!p) { printf("Not found\n"); return; }
+    if (p->prev) p->prev->next = p->next;
+    else head = p->next;
+    if (p->next) p->next->prev = p->prev;
+    free(p);
+}
+void display(void) {
+    if (!head) printf("List is empty");
+    for (struct Node *p = head; p; p = p->next)
+        printf("%d ", p->data);
+    printf("\n");
+}
+int main(void) {
+    int ch, x;
+    while (1) {
+        printf("\n1.Insert front 2.Delete 3.Display 4.Exit: ");
+        if (scanf("%d", &ch) != 1 || ch == 4) break;
+        if (ch == 1 || ch == 2) {
+            printf("Enter value: ");
+            if (scanf("%d", &x) != 1) break;
+            if (ch == 1) insertFront(x);
+            else deleteValue(x);
+        } else if (ch != 3) {
+            printf("Invalid choice\n");
+            continue;
+        }
+        display();
+    }
+    return 0;
+}
+
+
+4b.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int row, col, value;
+    struct Node *prev, *next;
+} *head = NULL;
+void insert(int r, int c, int v) {
+    struct Node *t = head, *last = NULL, *n = malloc(sizeof *n);
+    if (!n) exit(1);
+    while (t && (t->row < r || (t->row == r && t->col < c))) {
+        last = t;
+        t = t->next;
+    }
+    *n = (struct Node){r, c, v, last, t};
+    if (last) last->next = n; else head = n;
+    if (t) t->prev = n;
+}
+
+int main(void) {
+    int rows, cols, n, r, c, v;
+    printf("Enter rows, columns and number of non-zero elements: ");
+    scanf("%d %d %d", &rows, &cols, &n);
+    printf("Enter row column value (indices start at 0):\n");
+    while (n-- > 0 && scanf("%d %d %d", &r, &c, &v) == 3)
+        insert(r, c, v);
+    printf("\nMatrix:\n");
+    struct Node *p = head;
+    for (r = 0; r < rows; r++) {
+        for (c = 0; c < cols; c++) {
+            v = 0;
+            if (p && p->row == r && p->col == c) {
+                v = p->value;
+                p = p->next;
+            }
+            printf("%4d", v);
+        }
+        printf("\n");
+    }
+    return 0;
+}
