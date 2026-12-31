@@ -1,0 +1,80 @@
+6a
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int data; struct Node *left, *right; };
+struct Node *insert(struct Node *t, int x) {
+    if (!t) {
+        t = calloc(1, sizeof *t);   
+        t->data = x;
+    }
+    else if (x < t->data) t->left = insert(t->left, x);
+    else if (x > t->data) t->right = insert(t->right, x);
+    return t;                       
+}
+void inorder(struct Node *t) {
+    if (t) { inorder(t->left); printf("%d ", t->data); inorder(t->right); }
+}
+void preorder(struct Node *t) {
+    if (t) { printf("%d ", t->data); preorder(t->left); preorder(t->right); }
+}
+void postorder(struct Node *t) {
+    if (t) { postorder(t->left); postorder(t->right); printf("%d ", t->data); }
+}
+
+int main() {
+    struct Node *root = NULL;
+    int n, x;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    while (n-- > 0) {
+        scanf("%d", &x);
+        root = insert(root, x);
+    }
+    printf("\nInorder   : "); inorder(root);
+    printf("\nPreorder  : "); preorder(root);
+    printf("\nPostorder : "); postorder(root);
+    printf("\n");
+    return 0;
+}
+
+
+6b.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int id; char name[20], time[6]; struct Node *left, *right; };
+struct Node *insert(struct Node *t, struct Node e) {
+    if (!t) {
+        t = malloc(sizeof *t);
+        *t = e;                     
+    }
+    else if (e.id < t->id) t->left = insert(t->left, e);
+    else if (e.id > t->id) t->right = insert(t->right, e);
+    else printf("Employee %d has already logged in.\n", e.id);
+    return t;
+}
+void inorder(struct Node *t) {      
+    if (t) {
+        inorder(t->left);
+        printf("%-8d%-20s%s\n", t->id, t->name, t->time);
+        inorder(t->right);
+    }
+}
+int main() {
+    struct Node *root = NULL, e = {0};
+    int n;
+    printf("Number of employees logged in: ");
+    scanf("%d", &n);
+    while (n-- > 0) {
+        printf("Enter ID, name, login time (HH:MM): ");
+        scanf("%d %19s %5s", &e.id, e.name, e.time);
+        root = insert(root, e);
+    }
+    printf("\n--- Login Report ---\n%-8s%-20s%s\n", "ID", "Name", "Login");
+    inorder(root);
+    return 0;
+}
