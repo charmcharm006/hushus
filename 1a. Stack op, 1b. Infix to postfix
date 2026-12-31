@@ -39,6 +39,49 @@ int main(){
 
 1b. Infix to postfix
 
+#include <stdio.h>
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
 
+int st[20], top=-1;
+
+int prio(char c){
+    if(c=='(' || c=='#') return 1;
+    if(c=='+' || c=='-') return 2;
+    if(c=='*' || c=='/') return 3;
+    return 4;
+}
+
+int main(){
+    char pos[20], in[20], c;
+    int i, j=0;
+    printf("Enter an infix operation : ");
+    fgets(in, sizeof(in), stdin);
+    in[strcspn(in, "\n")]='\0';
+    for(int i=0; i<strlen(in); i++){
+        if(in[i]==' '){
+            printf("Invalid expression");
+            return 0;
+        }
+    }
+    st[++top]='#';
+    for(int i=0; in[i]; i++){
+        c=in[i];
+        if(isalnum(c)) pos[j++]=c;
+        else if(c=='(') st[++top]=c;
+        else if(c==')'){
+            while(st[top]!='('){ pos[j++]=in[top--]; top--;}
+        }
+        else{
+            while(prio(st[top])>=prio(c) && prio(c)!=4) pos[j++]=st[top--];
+            st[++top]=c;
+        }
+    }
+    while(st[top]!='#') pos[j++]=st[top--]; 
+    pos[j]='\0';
+    printf("Postfix expression is : \n %s \n ", pos);
+    return 0;
+}
 
 
